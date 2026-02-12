@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee.dia - Minimalist Coffee</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts Minimalis & Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --light-gray: #e5e5e5;
+            --medium-gray: #b3b3b3;
+            --dark-gray: #6b6b6b;
+            --darker-gray: #333333;
+            --black: #111111;
+            --pure-black: #000000;
+            --shadow: rgba(0, 0, 0, 0.02);
+            --shadow-dark: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        /* Minimalist Grid Lines */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+            background-image: 
+                linear-gradient(to right, var(--black) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--black) 1px, transparent 1px);
+            background-size: 100px 100px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 30px 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        header.scrolled {
+            padding: 20px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--pure-black);
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: var(--dark-gray);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 60px;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--black);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover:before,
+        .nav-links a.active:before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            color: var(--black);
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+            padding: 120px 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero h2 {
+            font-size: 4.8rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -2px;
+            color: var(--pure-black);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            color: var(--dark-gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+            border: 1px solid var(--black);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--black);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            background-color: var(--off-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image i {
+            font-size: 15rem;
+            color: var(--black);
+            opacity: 0.05;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+            position: relative;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--pure-black);
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            background-color: var(--off-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image i {
+            font-size: 12rem;
+            color: var(--black);
+            opacity: 0.1;
+        }
+
+        .about-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--darker-gray);
+            font-weight: 300;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--pure-black);
+            margin-bottom: 5px;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background-color: var(--light-gray);
+        }
+
+        .philosophy-card {
+            background-color: var(--white);
+            padding: 80px 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .philosophy-card:hover {
+            background-color: var(--off-white);
+        }
+
+        .philosophy-number {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .philosophy-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: var(--pure-black);
+        }
+
+        .philosophy-card p {
+            color: var(--dark-gray);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Menu Section */
+        .menu {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2px;
+            background-color: var(--light-gray);
+            margin-top: 60px;
+        }
+
+        .menu-item {
+            background-color: var(--white);
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background-color: var(--off-white);
+        }
+
+        .menu-category {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--medium-gray);
+            margin-bottom: 15px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-name {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--pure-black);
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--dark-gray);
+        }
+
+        .menu-item-desc {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Process Section */
+        .process {
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            background-color: var(--light-gray);
+            margin-top: 60px;
+        }
+
+        .process-item {
+            background-color: var(--off-white);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .process-icon {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .process-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: var(--pure-black);
+        }
+
+        .process-item p {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--white);
+            position: relative;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: var(--pure-black);
+        }
+
+        .contact-detail {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail p {
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            font-weight: 300;
+        }
+
+        .contact-detail strong {
+            color: var(--pure-black);
+            font-weight: 500;
+        }
+
+        .hours {
+            margin-top: 40px;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--dark-gray);
+            font-weight: 300;
+        }
+
+        .hours-item span {
+            color: var(--pure-black);
+            font-weight: 400;
+        }
+
+        .contact-map {
+            height: 400px;
+            background-color: var(--off-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-map i {
+            font-size: 8rem;
+            color: var(--black);
+            opacity: 0.1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--pure-black);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-links a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--pure-black);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-links a {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--pure-black);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--medium-gray);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-image {
+                display: none;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 3.8rem;
+            }
+            
+            .about-grid,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .philosophy-grid,
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .philosophy-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Minimalist Grid Background -->
+    <div class="grid-lines"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <h1>coffee.<span>dia</span></h1>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-subtitle">Coffee.dia</div>
+            <h2>minimalist.<br>purely coffee.</h2>
+            <p>We believe that great coffee doesn't need complexity. Just carefully selected beans, precise roasting, and pure water. Nothing more, nothing less.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#about" class="btn btn-secondary">Our Story</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-mug-hot"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>less is more</h2>
+                <p>We strip away the unnecessary to focus on what truly matters: exceptional coffee and genuine connection.</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-image">
+                    <i class="fas fa-coffee"></i>
+                </div>
+                
+                <div class="about-content">
+                    <p>coffee.dia was founded on a simple belief: that coffee should speak for itself. No elaborate descriptions, no pretentious presentations—just honest, well-crafted coffee served in a space that lets you breathe.</p>
+                    <p>Our approach is deliberate. We work directly with farmers who share our philosophy of simplicity and quality. Each bean is roasted with precision to highlight its natural character, then brewed with nothing but pure water and intention.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">2015</div>
+                            <div class="stat-label">ESTABLISHED</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">SINGLE ORIGINS</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">15K+</div>
+                            <div class="stat-label">GUESTS/YEAR</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>our philosophy</h2>
+                <p>Three principles that guide everything we do</p>
+            </div>
+        </div>
+        
+        <div class="philosophy-grid">
+            <div class="philosophy-card">
+                <div class="philosophy-number">01</div>
+                <h3>purity</h3>
+                <p>No syrups, no flavorings, no additives. Just coffee, water, and milk when requested. We trust our beans to deliver complexity naturally.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <div class="philosophy-number">02</div>
+                <h3>precision</h3>
+                <p>Every variable is measured and controlled. Temperature, grind size, extraction time—each element is calibrated for consistency.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <div class="philosophy-number">03</div>
+                <h3>presence</h3>
+                <p>Our spaces are designed to be quiet, calm, and distraction-free. Coffee is best enjoyed with full attention.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>simple menu</h2>
+                <p>Thoughtfully curated selections, prepared with precision</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Espresso -->
+                <div class="menu-item">
+                    <div class="menu-category">ESPRESSO</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Single Espresso</div>
+                        <div class="menu-item-price">28K</div>
+                    </div>
+                    <div class="menu-item-desc">Our house blend, pulled to perfection. 18g in, 36g out, 25-30 seconds.</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-category">ESPRESSO</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Double Espresso</div>
+                        <div class="menu-item-price">38K</div>
+                    </div>
+                    <div class="menu-item-desc">For those who prefer their coffee undiluted and uncompromising.</div>
+                </div>
+                
+                <!-- Milk Based -->
+                <div class="menu-item">
+                    <div class="menu-category">MILK</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Latte</div>
+                        <div class="menu-item-price">42K</div>
+                    </div>
+                    <div class="menu-item-desc">Double espresso with 200ml steamed milk. Oat milk available.</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-category">MILK</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Flat White</div>
+                        <div class="menu-item-price">45K</div>
+                    </div>
+                    <div class="menu-item-desc">Double espresso with thin microfoam. 160ml. Velvety texture.</div>
+                </div>
+                
+                <!-- Black Coffee -->
+                <div class="menu-item">
+                    <div class="menu-category">BLACK</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Filter Coffee</div>
+                        <div class="menu-item-price">38K</div>
+                    </div>
+                    <div class="menu-item-desc">Rotating single origin. V60 or Kalita. Ask our barista for today's selection.</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-category">BLACK</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Cold Brew</div>
+                        <div class="menu-item-price">40K</div>
+                    </div>
+                    <div class="menu-item-desc">16 hours steeped at 4°C. Smooth, low acidity, naturally sweet.</div>
+                </div>
+                
+                <!-- Non Coffee -->
+                <div class="menu-item">
+                    <div class="menu-category">NON COFFEE</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Hojicha</div>
+                        <div class="menu-item-price">35K</div>
+                    </div>
+                    <div class="menu-item-desc">Japanese roasted green tea. Nutty, toasty, naturally caffeine-light.</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-category">NON COFFEE</div>
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Matcha</div>
+                        <div class="menu-item-price">45K</div>
+                    </div>
+                    <div class="menu-item-desc">Ceremonial grade matcha from Uji. Whisked with water, served neat.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>from bean to cup</h2>
+                <p>Our meticulous approach to every stage</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-item">
+                    <div class="process-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>source</h3>
+                    <p>Direct trade with farms in Sumatra, Java, and Sulawesi. Long-term partnerships since 2015.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>roast</h3>
+                    <p>Light to medium profiles only. We roast to highlight origin character, not roast flavor.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>grind</h3>
+                    <p>Commercial grade grinders calibrated daily. Consistent particle size for optimal extraction.</p>
+                </div>
+                
+                <div class="process-item">
+                    <div class="process-icon">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <h3>brew</h3>
+                    <p>Third wave water chemistry, precise temperature control, and meticulous technique.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>find us</h2>
+                <p>Two locations, one philosophy</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>senopati</h3>
+                    <div class="contact-detail">
+                        <p><strong>address</strong><br>
+                        Jl. Senopati No. 45<br>
+                        Jakarta Selatan 12190</p>
+                    </div>
+                    <div class="contact-detail">
+                        <p><strong>contact</strong><br>
+                        +62 21 1234 5678<br>
+                        hello@coffee.dia</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 60px;">menteng</h3>
+                    <div class="contact-detail">
+                        <p><strong>address</strong><br>
+                        Jl. HOS Cokroaminoto No. 12<br>
+                        Jakarta Pusat 10350</p>
+                    </div>
+                    <div class="contact-detail">
+                        <p><strong>contact</strong><br>
+                        +62 21 8765 4321<br>
+                        menteng@coffee.dia</p>
+                    </div>
+                    
+                    <div class="hours">
+                        <div class="hours-item">
+                            <span>monday - friday</span>
+                            <span>07:30 - 19:00</span>
+                        </div>
+                        <div class="hours-item">
+                            <span>saturday - sunday</span>
+                            <span>08:30 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>coffee.dia</h2>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#home">home</a>
+                    <a href="#about">about</a>
+                    <a href="#menu">menu</a>
+                    <a href="#process">process</a>
+                    <a href="#contact">contact</a>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-spotify"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 coffee.dia — minimalist coffee. all rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.parentElement && this.parentElement.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
